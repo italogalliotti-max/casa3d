@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Casa 3D — Resistencia, Chaco</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="canvas"></canvas>
+
+<!-- UI OVERLAY -->
+<div id="ui">
+  <div class="panel" id="panel-vista">
+    <h3>Vista</h3>
+    <div class="btn-row">
+      <button class="active" data-view="libre">Libre 3D</button>
+      <button data-view="norte">Norte</button>
+      <button data-view="sur">Sur</button>
+      <button data-view="este">Este</button>
+      <button data-view="oeste">Oeste</button>
+      <button data-view="arriba">Planta</button>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-capas">
+    <h3>Capas</h3>
+    <div class="btn-row">
+      <button class="active layer-btn" data-layer="casa">Casa</button>
+      <button class="active layer-btn" data-layer="terreno">Terreno</button>
+      <button class="active layer-btn" data-layer="solar">Rayos sol</button>
+      <button class="active layer-btn" data-layer="labels">Etiquetas</button>
+    </div>
+  </div>
+
+  <div class="panel" id="panel-hora">
+    <h3>Hora solar</h3>
+    <div class="btn-row">
+      <button data-hora="7">7am</button>
+      <button data-hora="10">10am</button>
+      <button data-hora="13">13pm</button>
+      <button data-hora="17">17pm</button>
+      <button class="active" data-hora="-1">Auto ☀</button>
+    </div>
+    <input type="range" id="hora-slider" min="5" max="20" step="0.1" value="12">
+  </div>
+</div>
+
+<!-- COMPASS -->
+<div id="compass">
+  <svg width="56" height="56" viewBox="0 0 56 56">
+    <circle cx="28" cy="28" r="26" fill="none" stroke="rgba(100,140,255,0.3)" stroke-width="1.2"/>
+    <polygon id="compass-arrow-n" points="28,5 24,28 28,25 32,28" fill="#e24b4a"/>
+    <polygon points="28,51 24,28 28,31 32,28" fill="#5f6e8a"/>
+    <text x="28" y="13" text-anchor="middle" fill="#e24b4a" font-size="9" font-weight="bold">N</text>
+    <text x="28" y="50" text-anchor="middle" fill="#5f6e8a" font-size="8">S</text>
+    <text x="7"  y="32" text-anchor="middle" fill="#5f6e8a" font-size="8">O</text>
+    <text x="49" y="32" text-anchor="middle" fill="#5f6e8a" font-size="8">E</text>
+  </svg>
+</div>
+
+<!-- TOOLTIP -->
+<div id="tooltip"></div>
+
+<!-- INFO BAR -->
+<div id="infobar">
+  <div class="stat"><span id="stat-hora">12:00</span><small>Hora solar</small></div>
+  <div class="stat"><span>~392 m²</span><small>Terreno</small></div>
+  <div class="stat"><span>72 m²</span><small>Casa</small></div>
+  <div class="stat"><span>9 × 8 m</span><small>Planta</small></div>
+  <div class="stat"><span>-27.48° S</span><small>Latitud</small></div>
+</div>
+
+<!-- ROOM INFO PANEL -->
+<div id="room-info" class="hidden">
+  <button id="room-close">✕</button>
+  <h4 id="room-name"></h4>
+  <p id="room-dim"></p>
+  <p id="room-solar"></p>
+</div>
+
+<!-- HELP -->
+<div id="help">🖱 Arrastrar: rotar · Scroll: zoom · Clic habitación: info</div>
+
+<script src="scene.js"></script>
+</body>
+</html>

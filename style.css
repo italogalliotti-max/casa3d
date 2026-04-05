@@ -1,0 +1,189 @@
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0d1117;
+  --panel-bg: rgba(13, 17, 30, 0.90);
+  --panel-border: rgba(100, 140, 255, 0.22);
+  --text: #c8daff;
+  --text-muted: #5a7090;
+  --accent: #5b8fff;
+  --accent-bg: rgba(91, 143, 255, 0.18);
+  --accent-active: rgba(91, 143, 255, 0.55);
+  --danger: #e24b4a;
+  --radius: 10px;
+  --font: system-ui, -apple-system, sans-serif;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: var(--font);
+  color: var(--text);
+}
+
+#canvas {
+  display: block;
+  width: 100%; height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+#canvas:active { cursor: grabbing; }
+
+/* ── UI overlay ── */
+#ui {
+  position: fixed;
+  top: 10px; left: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 10;
+  max-width: calc(100vw - 90px);
+}
+
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  pointer-events: all;
+  backdrop-filter: blur(6px);
+}
+
+.panel h3 {
+  font-size: 11px;
+  font-weight: 600;
+  color: #7eb8ff;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+button {
+  background: var(--accent-bg);
+  border: 1px solid rgba(100,160,255,0.28);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 5px 10px;
+  font-size: 11px;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+  white-space: nowrap;
+}
+button:hover  { background: rgba(91,143,255,0.32); color: #fff; }
+button.active { background: var(--accent-active); color: #fff; border-color: #7eb8ff; }
+
+#panel-hora input[type=range] {
+  width: 100%;
+  margin-top: 7px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* ── Compass ── */
+#compass {
+  position: fixed;
+  top: 10px; right: 10px;
+  width: 60px; height: 60px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10;
+  backdrop-filter: blur(4px);
+}
+
+/* ── Info bar ── */
+#infobar {
+  position: fixed;
+  bottom: 10px; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 16px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  padding: 8px 20px;
+  z-index: 10;
+  backdrop-filter: blur(6px);
+  white-space: nowrap;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+.stat span { font-size: 13px; font-weight: 600; color: #7eb8ff; }
+.stat small { font-size: 10px; color: var(--text-muted); }
+
+/* ── Room info panel ── */
+#room-info {
+  position: fixed;
+  bottom: 70px; right: 10px;
+  width: 230px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  z-index: 20;
+  backdrop-filter: blur(6px);
+  transition: opacity 0.2s;
+}
+#room-info.hidden { display: none; }
+#room-info h4 { color: #7eb8ff; font-size: 13px; margin-bottom: 6px; }
+#room-info p  { font-size: 11px; color: var(--text); line-height: 1.55; margin-bottom: 4px; }
+#room-close {
+  position: absolute; top: 8px; right: 10px;
+  background: none; border: none;
+  color: var(--text-muted); font-size: 14px; cursor: pointer; padding: 2px;
+}
+
+/* ── Tooltip ── */
+#tooltip {
+  position: fixed;
+  background: var(--panel-bg);
+  border: 1px solid #7eb8ff;
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 11px;
+  pointer-events: none;
+  display: none;
+  z-index: 30;
+  color: var(--text);
+}
+
+/* ── Help ── */
+#help {
+  position: fixed;
+  bottom: 70px; left: 10px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 10px;
+  color: var(--text-muted);
+  z-index: 10;
+  backdrop-filter: blur(4px);
+}
+
+/* ── Mobile adjustments ── */
+@media (max-width: 600px) {
+  #ui { max-width: calc(100vw - 20px); }
+  .panel h3 { font-size: 10px; }
+  button { font-size: 10px; padding: 4px 8px; }
+  #infobar { gap: 10px; padding: 6px 12px; bottom: 6px; }
+  #help { display: none; }
+  #room-info { width: calc(100vw - 20px); right: 10px; bottom: 80px; }
+}
